@@ -7,7 +7,7 @@ A Space Coast nasceu na costa espacial da Flórida (Melbourne, FL) e vive de col
 | Enso | Space Coast |
 |---|---|
 | Fundo branco | Fundo escuro "noite de lançamento" + seções marfim e laranja |
-| Inter em tudo | Instrument Serif (títulos) + Geist (texto) + Geist Mono (detalhes) |
+| Inter em tudo | Archivo ExtraBold (títulos) + Geist (texto) + Geist Mono (detalhes) |
 | Azul #0B6FD6 | Laranja de ignição #FF5A1F |
 | Seções numeradas em grade | Layout editorial assimétrico, painel ao vivo, planta interativa |
 | Um público | Dois caminhos na primeira tela: Hotéis e Vagas |
@@ -25,7 +25,7 @@ A Space Coast nasceu na costa espacial da Flórida (Melbourne, FL) e vive de col
 | muted | #8C9099 | Texto de apoio |
 
 ## Tipografia
-- Títulos: Instrument Serif, com itálico em laranja para a palavra-chave.
+- Títulos: Archivo 700–800, encorpada e de largura normal, com itálico em laranja para a palavra-chave. (Trocada em 03/12: a Instrument Serif ficou condensada demais para o Marcos.)
 - Texto: Geist 400/500.
 - Rótulos, horários, coordenadas: Geist Mono em caixa alta, espaçamento 0.08em.
 
