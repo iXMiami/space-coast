@@ -39,7 +39,7 @@ em{font-style:italic;font-family:var(--serif)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo svg{width:34px;height:34px}
-.logo b{font-weight:600;letter-spacing:.14em;font-size:14px}
+.logo b{font-weight:600;letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .logo span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);margin-top:2px}
 .nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:#cfc9be}
 .nav ul a:hover{color:var(--ivory)}
@@ -302,6 +302,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
   footer{padding-bottom:100px}
 }
 @media (max-width:480px){
+  .logo b{font-size:12px;letter-spacing:.1em}.logo span{font-size:9px}.logo svg{width:28px;height:28px}.lang button{padding:6px 7px}.nav-r{gap:8px}
   .stat{padding:30px var(--gut)}
   .rows li{grid-template-columns:52px 1fr auto;gap:8px}
   .board{padding:14px}
@@ -339,7 +340,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
     </ul>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Language">
-        <button class="on" data-lang="en">EN</button><button data-lang="es">ES</button>
+        <button class="on" data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button>
       </div>
       <a href="#request" class="btn btn-ignite"><span data-i="cta">Request a crew</span> <span class="arr">→</span></a>
       <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -618,7 +619,7 @@ const pool=[
  ["Oceanfront condos","Satellite Beach, FL",5,"route"],["Airport hotel","Charlotte area",7,"brief"],
  ["Boutique inn","Palm Bay, FL",3,"done"],["Conference hotel","Birmingham area",9,"on"]];
 let L='en';
-const ST={en:{on:"ON SITE",route:"EN ROUTE",brief:"BRIEFING",done:"INSPECTED",crew:"crew of"},es:{on:"EN SITIO",route:"EN CAMINO",brief:"BRIEFING",done:"INSPECCIONADO",crew:"equipo de"}};
+const ST={en:{on:"ON SITE",route:"EN ROUTE",brief:"BRIEFING",done:"INSPECTED",crew:"crew of"},es:{on:"EN SITIO",route:"EN CAMINO",brief:"BRIEFING",done:"INSPECCIONADO",crew:"equipo de"},pt:{on:"NO LOCAL",route:"A CAMINHO",brief:"BRIEFING",done:"INSPECIONADO",crew:"equipe de"}};
 let offset=0;
 function renderBoard(){
   const rows=document.getElementById('rows');
@@ -637,7 +638,7 @@ tick();setInterval(tick,30000);
 let rooms=1286;setInterval(()=>{rooms+=Math.floor(Math.random()*3)+1;document.getElementById('roomCount').textContent=rooms.toLocaleString('en-US');},2600);
 
 // Zones
-const ZN={en:{rooms:"Guest rooms",lobby:"Lobby & front of house",common:"Corridors & common areas",pool:"Pool & outdoor"},es:{rooms:"Habitaciones",lobby:"Lobby y recepción",common:"Pasillos y áreas comunes",pool:"Piscina y exteriores"}};
+const ZN={en:{rooms:"Guest rooms",lobby:"Lobby & front of house",common:"Corridors & common areas",pool:"Pool & outdoor"},es:{rooms:"Habitaciones",lobby:"Lobby y recepción",common:"Pasillos y áreas comunes",pool:"Piscina y exteriores"},pt:{rooms:"Quartos",lobby:"Lobby e recepção",common:"Corredores e áreas comuns",pool:"Piscina e área externa"}};
 let curZ='rooms';
 function setZone(z){curZ=z;document.querySelectorAll('#zlist li').forEach(li=>li.classList.toggle('on',li.dataset.z===z));
   document.querySelectorAll('.plan .z[id]').forEach(r=>r.classList.toggle('on',r.id==='z-'+z));
@@ -721,13 +722,51 @@ q1:"Nombre de la propiedad",q2:"Ciudad",q3:"¿Qué necesita?",q3b:"Lobby",q3c:"�
 ok2:"Solicitud recibida.",ok2p:"Nuestro equipo le responderá en breve con un plan de personal.",
 fa:"Nosotros",fap:"Gestión especializada de limpieza para hotelería, comercios y residencias.",fct:"Contacto",legal:"Los nombres de marcas hoteleras pertenecen a sus respectivos dueños.",
 m1:"Pedir un equipo",m2:"Aplicar"};
+const PT={
+nav1:"Para hotéis",nav2:"Como funciona",nav3:"Cobertura",nav4:"Vagas",cta:"Pedir uma equipe",
+eyebrow:"Housekeeping para hotéis · Flórida · Carolina do Sul · Alabama",
+h1:"Cada quarto,<br>pronto<br><em>no horário.</em>",
+lede:"A Space Coast coloca equipes de housekeeping treinadas e bilíngues nos andares das principais redes hoteleiras. Quartos, lobby, áreas comuns e piscina, gerenciados de ponta a ponta, para que a recepção nunca espere por um quarto.",
+p1k:"Administro um hotel",p1t:"Pedir uma equipe para o meu hotel",p1g:"Pedido em 60 segundos",
+p2k:"Procuro trabalho",p2t:"Me candidatar a uma vaga perto de mim",p2g:"Pelo celular, em inglês ou espanhol",
+board:"Quadro de turnos de hoje",bf1:"Equipes em operação",bf2:"Quartos prontos hoje",
+trust:"Presente em mais de 30 redes hoteleiras",
+s1:"empresas atendidas nos EUA",s2:"redes hoteleiras nacionais entre nossos clientes",s3:"estados com escritórios locais: FL, SC e AL",s4:"supervisores bilíngues em cada conta",
+hk:"Para hotéis, resorts e condomínios",h2a:"O hotel inteiro,<br><em>um só parceiro.</em>",
+h2ap:"Avaliamos cada propriedade, definimos o processo com a sua equipe e cuidamos do resto. Escolha uma área para ver o que nossas equipes assumem.",
+z1:"Quartos",z1p:"Limpeza de saída e de permanência no padrão da sua bandeira: camas, banheiros, amenities e inspeção final antes de devolver o quarto à recepção.",
+z2:"Lobby e recepção",z2p:"A primeira coisa que o hóspede avalia. Entradas, recepção, área do café da manhã e banheiros públicos impecáveis em todos os horários de pico.",
+z3:"Corredores e áreas comuns",z3p:"Corredores, elevadores, escadas, academia e salas de reunião, programados conforme a ocupação para ficarem prontos antes que o hóspede perceba.",
+z4:"Piscina e área externa",z4p:"Deck, espreguiçadeiras, cabanas e caminhos externos. Essencial na Space Coast, onde a piscina é metade do motivo da reserva.",
+planh:"Planta da propriedade · Térreo",plancap:"Área em foco",
+alsok:"Também oferecemos",alsop:"<em>Limpeza regular</em> para escritórios, residências e espaços comerciais, com as mesmas equipes e o mesmo padrão.",alsob:"Pedir orçamento",
+lk:"Como um turno decola",h2b:"Do pedido aos<br><em>quartos prontos.</em>",
+h2bp:"Na Space Coast tudo funciona em contagem regressiva. Nossa escala também: cada pedido segue a mesma sequência, e nada depende de sorte.",
+t1:"Você pede",t1p:"Funções, quantidade, data e turno. Por formulário, telefone ou e-mail.",
+t2:"Nós escalamos",t2p:"Uma equipe adequada à sua propriedade, com supervisor bilíngue.",
+t3:"Briefing",t3p:"Suas prioridades, lista de quartos e padrões revisados no local.",
+t4:"Em operação",t4p:"Quartos, lobby e áreas comuns prontos no horário.",
+t5:"Inspecionado",t5p:"Vistoria do supervisor e um resumo do turno para a sua equipe.",
+quote:"“Um hotel é tão bom quanto o seu <em>último quarto.</em> Nós garantimos que ele esteja pronto.”",
+ck:"Cobertura",h2c:"Três bases.<br><em>Um só padrão.</em>",
+cark:"Vagas · Estamos contratando",h2d:"Seu próximo turno<br><em>começa aqui.</em>",
+pk1:"Trabalho estável com redes hoteleiras conhecidas perto de você.",pk2:"Supervisores bilíngues. Falamos inglês e espanhol.",pk3:"Candidate-se pelo celular em cerca de dois minutos. Sem currículo.",pk4:"Treinamento nos padrões das bandeiras desde o primeiro dia.",
+r1:"Camareira(o)",r2:"Houseperson",r3:"Lavanderia",r4:"Limpeza de áreas públicas",r5:"Supervisor(a)",
+aph:"Candidatura rápida",aps:"Ligamos ou mandamos mensagem em até um dia útil.",fn:"Nome completo",fp:"Telefone",fc:"Onde você quer trabalhar?",fr:"Função",fl:"Idioma",fs:"Enviar candidatura",
+ok1:"Você está na fila.",ok1p:"Nosso RH entra em contato em até um dia útil.",
+rqk:"Para gerentes de hotel",h2e:"Peça uma equipe.<br><em>Confirmamos rápido.</em>",rqp:"Conte o que a sua propriedade precisa. Nossa equipe analisa cada pedido e responde com um plano de escala.",
+call:"Ligar",sales:"Comercial",hr:"Vagas",
+q1:"Nome da propriedade",q2:"Cidade",q3:"Do que você precisa?",q3b:"Lobby",q3c:"Áreas comuns",q3d:"Piscina",q3e:"Lavanderia",q4:"Tamanho da equipe",q5:"Data de início",q6:"Seu nome",q7:"E-mail ou telefone",q8:"Mais alguma coisa?",q9:"Enviar pedido",
+ok2:"Pedido recebido.",ok2p:"Nossa equipe responde em breve com um plano de escala.",
+fa:"Sobre",fap:"Gestão especializada de limpeza para hotelaria, comércio e residências.",fct:"Contato",legal:"Os nomes das redes hoteleiras pertencem aos seus respectivos donos.",
+m1:"Pedir uma equipe",m2:"Candidatar-se"};
 const EN={};document.querySelectorAll('[data-i]').forEach(el=>{if(!(el.dataset.i in EN))EN[el.dataset.i]=el.innerHTML});
-function setLang(l){L=l;const d=l==='es'?ES:EN;document.documentElement.lang=l;
+function setLang(l){L=l;const d=l==='es'?ES:l==='pt'?PT:EN;document.documentElement.lang=l==='pt'?'pt-BR':l;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v!=null)el.innerHTML=v});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   renderBoard();setZone(curZ);try{localStorage.setItem('sc-lang',l)}catch(_){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-try{const s=localStorage.getItem('sc-lang');if(s==='es')setLang('es')}catch(_){}
+try{const s=localStorage.getItem('sc-lang');if(s==='es'||s==='pt')setLang(s)}catch(_){}
 </script>
 </body>
 </html>

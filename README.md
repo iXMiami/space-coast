@@ -1,6 +1,6 @@
 # Space Coast Services Management · Site
 
-Site de uma página, bilíngue (EN/ES), HTML/CSS/JS puro, sem build.
+Site de uma página, trilíngue (EN/ES/PT), HTML/CSS/JS puro, sem build.
 
 - `index.html`: o site.
 - `docs/DESIGN.md`: identidade visual, decisões e pendências.
