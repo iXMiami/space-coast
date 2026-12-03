@@ -616,9 +616,10 @@ mq.innerHTML=[...brands,...brands].map(b=>`<span>${b}</span>`).join('');
 const pool=[
  ["Beachfront resort","Cocoa Beach, FL",8,"on"],["Select-service hotel","Melbourne, FL",6,"route"],
  ["Extended-stay suites","Fort Mill, SC",4,"brief"],["Full-service hotel","Hoover, AL",10,"on"],
- ["Oceanfront condos","Satellite Beach, FL",5,"route"],["Airport hotel","Charlotte area",7,"brief"],
- ["Boutique inn","Palm Bay, FL",3,"done"],["Conference hotel","Birmingham area",9,"on"]];
+ ["Oceanfront condos","Satellite Beach, FL",5,"route"],["Airport hotel","Charlotte, NC",7,"brief"],
+ ["Boutique inn","Palm Bay, FL",3,"done"],["Conference hotel","Birmingham, AL",9,"on"]];
 let L='en';
+const PN={es:["Resort frente al mar","Hotel de servicio selecto","Suites de estadía extendida","Hotel de servicio completo","Condominios frente al mar","Hotel de aeropuerto","Posada boutique","Hotel de convenciones"],pt:["Resort à beira-mar","Hotel de serviço seletivo","Suítes de longa estadia","Hotel de serviço completo","Condomínios à beira-mar","Hotel de aeroporto","Pousada boutique","Hotel de convenções"]};
 const ST={en:{on:"ON SITE",route:"EN ROUTE",brief:"BRIEFING",done:"INSPECTED",crew:"crew of"},es:{on:"EN SITIO",route:"EN CAMINO",brief:"BRIEFING",done:"INSPECCIONADO",crew:"equipo de"},pt:{on:"NO LOCAL",route:"A CAMINHO",brief:"BRIEFING",done:"INSPECIONADO",crew:"equipe de"}};
 let offset=0;
 function renderBoard(){
@@ -627,7 +628,7 @@ function renderBoard(){
   for(let i=0;i<5;i++){
     const p=pool[(offset+i)%pool.length]; const m=t0+((offset+i)%pool.length)*35;
     const hh=String(Math.floor(m/60)).padStart(2,'0'), mm=String(m%60).padStart(2,'0');
-    html+=`<li style="animation-delay:${i*80}ms"><span class="t">${hh}:${mm}</span><span class="w"><b>${p[0]}</b><small>${p[1]} · ${ST[L].crew} ${p[2]}</small></span><span class="st ${p[3]}">${ST[L][p[3]]}</span></li>`;
+    html+=`<li style="animation-delay:${i*80}ms"><span class="t">${hh}:${mm}</span><span class="w"><b>${PN[L]?PN[L][(offset+i)%pool.length]:p[0]}</b><small>${p[1]} · ${ST[L].crew} ${p[2]}</small></span><span class="st ${p[3]}">${ST[L][p[3]]}</span></li>`;
   }
   rows.innerHTML=html;
 }
