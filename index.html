@@ -62,7 +62,13 @@ em{font-style:italic;font-family:var(--serif)}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(900px 500px at 85% 10%,rgba(255,90,31,.16),transparent 60%),
   radial-gradient(700px 600px at 0% 100%,rgba(127,209,168,.06),transparent 60%);pointer-events:none}
-.orbit-bg{position:absolute;right:-260px;top:-120px;width:980px;opacity:.5;pointer-events:none}
+.cosmos{position:fixed;z-index:5;pointer-events:none;right:-300px;top:50%;width:1040px;height:1040px;margin-top:-520px;mix-blend-mode:difference}
+.cosmos .sys{transform-origin:500px 500px;transition:transform .25s linear}
+.cosmos ellipse{fill:none;stroke:#F3EDE2;stroke-opacity:.16;stroke-width:1.2}
+.cosmos .b{fill:#F3EDE2;fill-opacity:.85}
+.cosmos-hot{mix-blend-mode:normal;z-index:4}
+.cosmos-hot circle{fill:#FF5A1F}
+.scr-ch{color:var(--ignite)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--sand)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(127,209,168,.6);animation:pulse 2s infinite}
@@ -288,7 +294,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
   .f-grid{grid-template-columns:1fr}
   .trust-in{flex-direction:column;align-items:flex-start;gap:16px}
   .marq{width:100%}
-  .orbit-bg{right:-420px;opacity:.3}
+  .cosmos{right:-560px;width:900px;height:900px;margin-top:-450px;opacity:.7}
   .hero{padding-top:120px}
   .mcta{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:8px;border-radius:99px;background:rgba(20,24,30,.92);backdrop-filter:blur(10px);border:1px solid var(--line);transform:translateY(120%);transition:transform .35s}
   .mcta.show{transform:none}
@@ -303,6 +309,20 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </style>
 </head>
 <body>
+
+<svg class="cosmos" viewBox="0 0 1000 1000" aria-hidden="true">
+  <g class="sys" id="sys"><g transform="rotate(-24 500 500)">
+    <ellipse cx="500" cy="500" rx="470" ry="175"/><ellipse cx="500" cy="500" rx="370" ry="135"/><ellipse cx="500" cy="500" rx="265" ry="95"/><ellipse cx="500" cy="500" rx="160" ry="58"/>
+    <circle class="b" r="5"><animateMotion dur="34s" repeatCount="indefinite" path="M30,500 a470,175 0 1,0 940,0 a470,175 0 1,0 -940,0"/></circle>
+    <circle class="b" r="3.5"><animateMotion dur="18s" repeatCount="indefinite" path="M235,500 a265,95 0 1,1 530,0 a265,95 0 1,1 -530,0"/></circle>
+    <circle class="b" r="2.5"><animateMotion dur="11s" repeatCount="indefinite" path="M340,500 a160,58 0 1,0 320,0 a160,58 0 1,0 -320,0"/></circle>
+  </g></g>
+</svg>
+<svg class="cosmos cosmos-hot" viewBox="0 0 1000 1000" aria-hidden="true">
+  <g class="sys" id="sys2"><g transform="rotate(-24 500 500)">
+    <circle r="7"><animateMotion dur="24s" repeatCount="indefinite" path="M130,500 a370,135 0 1,0 740,0 a370,135 0 1,0 -740,0"/></circle>
+  </g></g>
+</svg>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
@@ -329,14 +349,6 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <svg class="orbit-bg" viewBox="0 0 1000 1000" aria-hidden="true">
-    <g fill="none" stroke="rgba(243,237,226,.10)">
-      <ellipse cx="500" cy="500" rx="460" ry="170" transform="rotate(-24 500 500)"/>
-      <ellipse cx="500" cy="500" rx="360" ry="130" transform="rotate(-24 500 500)"/>
-      <ellipse cx="500" cy="500" rx="260" ry="92" transform="rotate(-24 500 500)" stroke="rgba(255,90,31,.25)"/>
-    </g>
-    <circle r="6" fill="#FF5A1F"><animateMotion dur="22s" repeatCount="indefinite" path="M40,500 a460,170 0 1,0 920,0 a460,170 0 1,0 -920,0" rotate="auto"/></circle>
-  </svg>
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow mono rv"><i class="dot"></i><span data-i="eyebrow">Hotel housekeeping · Florida · South Carolina · Alabama</span></div>
@@ -651,6 +663,24 @@ document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',
   f.closest('.card').classList.add('sent');
 }));
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+
+// Cosmos: rotates gently with scroll
+{const a=document.getElementById('sys'),b=document.getElementById('sys2');let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=scrollY*0.03;a.style.transform=b.style.transform='rotate('+r+'deg)';tk=false})},{passive:true});}
+
+// Scramble reveal on headings
+{const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scramble(el){if(el._run||reduce)return;el._run=true;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push([n,n.nodeValue])}
+  const total=nodes.reduce((t,[,v])=>t+v.length,0),dur=Math.min(1400,500+total*14),t0=performance.now();
+  function f(now){const p=Math.min(1,(now-t0)/dur);let i=0;
+    nodes.forEach(([node,orig])=>{let o='';for(const c of orig){const rev=i/total<p*1.15-.15;o+=(rev||c===' '||c==='\n')?c:G[(Math.random()*G.length)|0];i++}node.nodeValue=o});
+    if(p<1)requestAnimationFrame(f);else{nodes.forEach(([node,orig])=>node.nodeValue=orig);el._run=false}}
+  requestAnimationFrame(f)}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)scramble(e.target)}),{threshold:.35});
+document.querySelectorAll('h1,h2,.big,.stat b,.zlist h3,.tl h4,.sites h4').forEach(el=>so.observe(el));}
 
 // i18n
 const ES={

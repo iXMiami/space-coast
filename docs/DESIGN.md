@@ -51,3 +51,7 @@ A Space Coast nasceu na costa espacial da Flórida (Melbourne, FL) e vive de col
 - O painel de turnos usa dados de exemplo; decidir se fica ilustrativo ou se mostra dados reais.
 - Formulários estão prontos para Netlify Forms; no GitHub Pages eles só mostram a confirmação. Definir destino (Netlify, Formspree ou e-mail).
 - Logo definitivo.
+
+## Movimento (03/12)
+- Sistema solar fixo: órbitas e planetas ficam fixos na tela em todas as seções, com `mix-blend-mode: difference`, então aparecem em qualquer cor de fundo (escuro, marfim ou laranja). Giram devagar conforme a rolagem.
+- Embaralhamento: títulos e números se "decodificam" com letras aleatórias toda vez que entram na tela. Desligado para quem usa "reduzir movimento".
