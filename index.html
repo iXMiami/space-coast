@@ -68,7 +68,6 @@ em{font-style:italic;font-family:var(--serif)}
 .cosmos .b{fill:#F3EDE2;fill-opacity:.85}
 .cosmos-hot{mix-blend-mode:normal;z-index:4}
 .cosmos-hot circle{fill:#FF5A1F}
-.scr-ch{color:var(--ignite)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--sand)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(127,209,168,.6);animation:pulse 2s infinite}
@@ -263,6 +262,16 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 .f-grid a:hover{color:var(--ignite-soft)}
 .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:60px;color:#6d717a;font-size:13px}
 
+
+/* STACKED CARDS */
+.stack{position:sticky;background:var(--night);border-radius:28px 28px 0 0;box-shadow:0 -24px 60px -20px rgba(0,0,0,.55);transform-origin:50% 0;will-change:transform}
+.stack::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:3}
+.hero.stack{border-radius:0;box-shadow:none}
+.light.stack,.quote.stack{background:var(--ivory)}
+.careers.stack{background:var(--ignite)}
+.cov.stack{background:var(--night-2)}
+@media (prefers-reduced-motion:reduce){.stack{position:relative;top:auto!important;transform:none!important}}
+
 /* REVEAL */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -349,7 +358,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero stack" id="top">
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow mono rv"><i class="dot"></i><span data-i="eyebrow">Hotel housekeeping · Florida · South Carolina · Alabama</span></div>
@@ -384,6 +393,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </header>
 
 <!-- TRUST -->
+<div class="stack proof">
 <div class="trust">
   <div class="trust-in">
     <span class="mono" data-i="trust">Trusted on the floors of 30+ hotel brands</span>
@@ -397,9 +407,10 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
   <div class="stat rv"><b>3</b><p data-i="s3">states with local offices: FL, SC and AL</p></div>
   <div class="stat rv"><b>EN<sup>/</sup>ES</b><p data-i="s4">bilingual supervisors on every account</p></div>
 </div>
+</div>
 
 <!-- SERVICES -->
-<section class="light sec" id="hotels">
+<section class="light sec stack" id="hotels">
   <div class="wrap">
     <div class="sec-h">
       <div class="rv">
@@ -449,7 +460,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- COUNTDOWN -->
-<section class="countdown sec" id="launch">
+<section class="countdown sec stack" id="launch">
   <div class="wrap">
     <div class="sec-h">
       <div class="rv">
@@ -469,7 +480,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- QUOTE -->
-<section class="quote sec">
+<section class="quote sec stack">
   <div class="wrap rv">
     <blockquote data-i="quote">“A hotel is only as good as its <em>last room.</em> We make sure it's ready.”</blockquote>
     <span class="mono" data-i="quotek">Space Coast Services Management</span>
@@ -477,7 +488,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- COVERAGE -->
-<section class="cov sec" id="coverage">
+<section class="cov sec stack" id="coverage">
   <div class="wrap">
     <div class="cov-grid">
       <div class="map rv" aria-label="Map of offices in Florida, South Carolina and Alabama">
@@ -508,7 +519,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- CAREERS -->
-<section class="careers sec" id="careers">
+<section class="careers sec stack" id="careers">
   <div class="wrap car-grid">
     <div>
       <span class="tag mono rv" data-i="cark">Careers · Now hiring</span>
@@ -550,7 +561,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- REQUEST -->
-<section class="req sec" id="request">
+<section class="req sec stack" id="request">
   <div class="wrap req-grid">
     <div>
       <span class="tag mono rv" style="color:var(--sand)" data-i="rqk">For hotel managers</span>
@@ -588,7 +599,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:80px 0 3
 </section>
 
 <!-- FOOTER -->
-<footer>
+<footer class="stack">
   <div class="wrap">
     <div class="big">Space <em>Coast</em></div>
     <div class="f-grid">
@@ -671,18 +682,18 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 {const a=document.getElementById('sys'),b=document.getElementById('sys2');let tk=false;
 addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=scrollY*0.03;a.style.transform=b.style.transform='rotate('+r+'deg)';tk=false})},{passive:true});}
 
-// Scramble reveal on headings
-{const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>';
+// Stacked cards: each section sticks when its bottom meets the viewport, the next slides over it
+{const cards=[...document.querySelectorAll('.stack')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function scramble(el){if(el._run||reduce)return;el._run=true;
-  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push([n,n.nodeValue])}
-  const total=nodes.reduce((t,[,v])=>t+v.length,0),dur=Math.min(1400,500+total*14),t0=performance.now();
-  function f(now){const p=Math.min(1,(now-t0)/dur);let i=0;
-    nodes.forEach(([node,orig])=>{let o='';for(const c of orig){const rev=i/total<p*1.15-.15;o+=(rev||c===' '||c==='\n')?c:G[(Math.random()*G.length)|0];i++}node.nodeValue=o});
-    if(p<1)requestAnimationFrame(f);else{nodes.forEach(([node,orig])=>node.nodeValue=orig);el._run=false}}
-  requestAnimationFrame(f)}
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)scramble(e.target)}),{threshold:.35});
-document.querySelectorAll('h1,h2,.big,.stat b,.zlist h3,.tl h4,.sites h4').forEach(el=>so.observe(el));}
+function layout(){cards.forEach(c=>{c.style.top=Math.min(0,innerHeight-c.offsetHeight)+'px'})}
+let tk=false;
+function frame(){tk=false;const H=innerHeight;
+  cards.forEach((c,i)=>{const n=cards[i+1];if(!n||reduce)return;
+    const p=Math.max(0,Math.min(1,(H-n.getBoundingClientRect().top)/H));
+    c.style.transform=p?'scale('+(1-p*.06)+')':'';c.style.setProperty('--dim',(p*.55).toFixed(3));});}
+if(!reduce){layout();frame();addEventListener('resize',()=>{layout();frame()});
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+new ResizeObserver(layout).observe(document.body);}}
 
 // i18n
 const ES={

@@ -54,7 +54,7 @@ A Space Coast nasceu na costa espacial da Flórida (Melbourne, FL) e vive de col
 
 ## Movimento (03/12)
 - Sistema solar fixo: órbitas e planetas ficam fixos na tela em todas as seções, com `mix-blend-mode: difference`, então aparecem em qualquer cor de fundo (escuro, marfim ou laranja). Giram devagar conforme a rolagem.
-- Embaralhamento: títulos e números se "decodificam" com letras aleatórias toda vez que entram na tela. Desligado para quem usa "reduzir movimento".
+- Seções em cartas: cada seção é uma "carta" que gruda no topo quando termina, e a próxima desliza por cima, enquanto a de trás encolhe um pouco e escurece. Desligado para quem usa "reduzir movimento". (O embaralhamento de letras foi removido a pedido do Marcos.)
 
 ## Idiomas
 Inglês (padrão), espanhol e português, com seletor EN · ES · PT no topo. A escolha fica salva no navegador do visitante.
