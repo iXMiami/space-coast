@@ -7,6 +7,9 @@
 - `docs/DESIGN.md`: identidade visual (paleta, fontes, logo), seções, movimento e pendências com o cliente. Use sempre esses tokens.
 - `docs/decisoes-e-notas.md`: histórico de pedidos e decisões do Marcos. Leia antes de mudar algo e registre no topo o que decidir.
 
+## Revitalização (dez/2026)
+- `preview/`: nova experiência "The Invisible Architecture of Hospitality" (multi-arquivo, ver `preview/README.md`). Edite `preview/src/index.src.html` e rode `python3 tools/build_html.py`. As regras de fonte Archivo abaixo valem só para a versão da raiz.
+
 ## Regras
 - Prévia pública: GitHub Pages deste repositório, branch `main`, raiz: https://ixmiami.github.io/space-coast/ . Um push no `main` atualiza a prévia em ~1 min.
 - **Nunca** mexa em https://spacecoast1.netlify.app : é a proposta comercial do Marcos para o cliente.

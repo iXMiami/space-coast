@@ -94,7 +94,7 @@
     rvSticky.style.setProperty("--bp", bp.toFixed(4));
     rvSticky.style.setProperty("--warm", warm.toFixed(3));
     rvSticky.style.setProperty("--seamo", seamo);
-    slats.forEach((s, i) => { const k = clamp(slat * 1.5 - i * .1); s.style.width = (k * 100 / N + .05) + "%"; });
+    slats.forEach((s, i) => { const k = clamp(slat * 1.5 - i * .1); s.style.width = k > 0 ? (k * 100 / N + .05) + "%" : "0"; });
     insp.classList.toggle("on", st === 3 && lp > .45);
     stamp.classList.toggle("on", st === 4 && lp > .25);
     if (st !== rvLast) {

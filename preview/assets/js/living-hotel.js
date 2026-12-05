@@ -4,7 +4,7 @@
    a conventional list for screen readers and touch. */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
-  const S = 22, OX = 470, OY = 150, C = Math.cos(Math.PI / 6), Sn = Math.sin(Math.PI / 6);
+  const S = 22, OX = 470, OY = 270, C = Math.cos(Math.PI / 6), Sn = Math.sin(Math.PI / 6);
   const P = (x, y, z = 0) => [OX + (x - y) * C * S, OY + (x + y) * Sn * S - z * S];
   const pts = (arr) => arr.map(p => P(...p).map(v => v.toFixed(1)).join(",")).join(" ");
   const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -170,8 +170,8 @@
     window.SC.zones.forEach((z, i) => {
       const [px, py] = P(...pinsAt[z.id]);
       const g = el("g", { class: "pin", transform: `translate(${px.toFixed(1)},${py.toFixed(1)})` }, pinG);
-      el("circle", { r: 9, class: "ring" }, g); el("circle", { r: 8 }, g);
-      const t = el("text", { "text-anchor": "middle", y: 2.5 }, g); t.textContent = String(i + 1).padStart(2, "0");
+      el("circle", { r: 12, class: "ring" }, g); el("circle", { r: 11 }, g);
+      const t = el("text", { "text-anchor": "middle", y: 3 }, g); t.textContent = String(i + 1).padStart(2, "0");
       pins[z.id] = g;
     });
     return { zonesG, frames, pins };
@@ -182,7 +182,9 @@
     const list = document.getElementById("lhList"), info = document.getElementById("lhInfo"), photo = document.getElementById("lhPhoto");
     const root = document.getElementById("lh"), reset = document.getElementById("lhReset");
     const model = build(svg);
-    const FULL = [40, 40, 920, 690];
+    const bb = svg.getBBox(), AR = 1000 / 760;
+    let FULL = [bb.x - 24, bb.y - 24, bb.width + 48, bb.height + 48];
+    if (FULL[2] / FULL[3] > AR) { const nh = FULL[2] / AR; FULL[1] -= (nh - FULL[3]) / 2; FULL[3] = nh; } else { const nw = FULL[3] * AR; FULL[0] -= (nw - FULL[2]) / 2; FULL[2] = nw; }
     let vb = FULL.slice(), anim = null, current = null;
     const setVB = (v) => svg.setAttribute("viewBox", v.map(n => n.toFixed(1)).join(" "));
     setVB(vb);
@@ -196,7 +198,7 @@
     }
     function frameFor(id) {
       let [x, y, w, h] = model.frames[id];
-      const pad = Math.max(w, h) * .55 + 60, ar = FULL[2] / FULL[3];
+      const pad = Math.max(w, h) * .22 + 40, ar = FULL[2] / FULL[3];
       w += pad * 2; h += pad * 2; x -= pad; y -= pad;
       if (w / h > ar) { const nh = w / ar; y -= (nh - h) / 2; h = nh; } else { const nw = h * ar; x -= (nw - w) / 2; w = nw; }
       if (w > FULL[2]) return FULL.slice();
