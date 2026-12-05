@@ -52,7 +52,7 @@ I The Arrival · II Behind Every Stay (The Invisible Reveal) · III Every Space.
 
 ## Registro de fontes e licenças
 - **Fotografia:** Unsplash License (uso comercial gratuito, sem atribuição obrigatória). Servida pelo CDN do Unsplash com `auto=format` (AVIF/WebP). IDs: photo-1678913308053-316cee77afe9 (hero), photo-1549638441-b787d2e11f14, photo-1573014196346-87ac0314faf5, photo-1763478958716-bf86c217ce64, photo-1631049421450-348ccd7f8949, photo-1507652313519-d4e9174996dd, photo-1631015108968-ba3b87f89005, photo-1576354302919-96748cb8299e, photo-1573507811472-909cd17e834d, photo-1580256081112-e49377338b7f, photo-1686828751885-040f0a0fb77a, photo-1576698483491-8c43f0862543, photo-1743592323538-5238ba2b78aa, photo-1743592323414-15152252430d, photo-1729774091842-8b8597c4ec38, photo-1699797467199-6bdf301649e8, photo-1580842402762-6f5868c17412, photo-1742840255166-b576896fa0a6, photo-1758448500688-3ababa93fd67, photo-1758448511255-ac2a24a135d7, photo-1631049780150-c197bf723954, photo-1662386392805-573808794a21, photo-1777264935754-aa53096c2d68, photo-1629326657424-09f56582e701, photo-1783936535299-6ff0f8bbd1d0. Página de cada uma: `https://unsplash.com/photos/<id sem "photo-">`. São imagens conceituais: o site diz isso e não as apresenta como propriedades, clientes ou funcionários da Space Coast.
-- **Fontes:** Bodoni Moda, Manrope, IBM Plex Mono (SIL Open Font License, Google Fonts).
+- **Fontes:** Archivo, Manrope, IBM Plex Mono (SIL Open Font License, Google Fonts).
 - **Mapa:** us-atlas / US Census Bureau (domínio público).
 - **Som:** sintetizado no navegador (Web Audio), sem gravação nem música licenciada.
 
@@ -70,7 +70,7 @@ I The Arrival · II Behind Every Stay (The Invisible Reveal) · III Every Space.
 |---|---|---|
 | Posicionamento | Empresa de equipes com tema de lançamento | Parceira de operações hoteleiras |
 | Atmosfera | Noite escura, laranja de ignição, órbitas | Manhã luminosa, marfim, oceano profundo, latão do logo original |
-| Tipografia | Archivo ExtraBold + Geist | Bodoni Moda (larga, editorial) + Manrope + Plex Mono |
+| Tipografia | Archivo ExtraBold + Geist | Archivo 700/300 + Manrope + Plex Mono (Bodoni Moda testada e recusada) |
 | Fotografia | Nenhuma (100% gráfico) | Direção fotográfica de hospitalidade, conceitual e sinalizada |
 | Assinatura | Sistema solar fixo, cartas | The Invisible Reveal (costura de latão que revela a operação) |
 | Mapa de propriedade | Planta 2D simples | The Living Hotel: modelo isométrico com câmera, foto, serviços e CTA |

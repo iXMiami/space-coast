@@ -2,6 +2,9 @@
 
 Histórico dos pedidos do Marcos e do que foi decidido. Adicione no topo, com data.
 
+## 05/12/2026 · Fonte dos títulos do preview
+Marcos aprovou o preview, mas achou a Bodoni Moda "de hotel, não comercial". Títulos trocados para **Archivo** (700, ênfase em 300 em vez de itálico), mantendo Manrope e IBM Plex Mono. Regra: nada de serifadas nos títulos deste cliente.
+
 ## 05/12/2026 · Revitalização "The Invisible Architecture of Hospitality"
 **Pedido.** Master prompt do Marcos (Creative Direction: Marcos Vorn, Miami iX): transformar o site num "Hospitality Operations Partner", luminoso e cinematográfico, com 10 capítulos, The Invisible Reveal, The Living Hotel, A Day in Hospitality, Mission: Guest Ready, mapa, Careers próprio e formulário em etapas. Sem inventar dados.
 

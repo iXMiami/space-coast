@@ -51,7 +51,7 @@
   --ok: #2F6B5B;
 
   /* Typography */
-  --f-serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-serif: "Archivo", "Helvetica Neue", Arial, sans-serif; /* display face (name kept for compatibility). Bodoni Moda replaced 05/12: Marcos wanted a more commercial look */
   --f-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
