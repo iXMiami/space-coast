@@ -1,0 +1,21 @@
+import fs from 'fs';
+import * as topo from 'topojson-client';
+import * as d3 from 'd3-geo';
+import * as simp from 'topojson-simplify';
+let us = JSON.parse(fs.readFileSync('node_modules/us-atlas/states-10m.json'));
+us=simp.presimplify(us); us=simp.simplify(us, simp.quantile(us,0.35));
+const states = topo.feature(us, us.objects.states).features;
+const W=1000,H=820;
+const keep={'12':'Florida','13':'Georgia','45':'South Carolina','37':'North Carolina','01':'Alabama','47':'Tennessee','28':'Mississippi','22':'Louisiana','21':'Kentucky','51':'Virginia','05':'Arkansas','54':'West Virginia'};
+const box={type:'Feature',geometry:{type:'Polygon',coordinates:[[[-90.2,24.3],[-90.2,36.6],[-77.6,36.6],[-77.6,24.3],[-90.2,24.3]]]}};
+const proj=d3.geoConicConformal().parallels([27,35]).rotate([84,0]).fitExtent([[20,20],[W-20,H-20]],box);
+const path=d3.geoPath(proj).digits(1);
+const out={W,H,states:[],nation:'',grat:'',pts:{}};
+for(const f of states){ if(keep[f.id]) out.states.push({id:f.id,name:keep[f.id],d:path(f),c:proj(d3.geoCentroid(f)).map(Math.round)}); }
+const nat=topo.mesh(us, us.objects.states, (a,b)=>a===b);
+out.nation=path(nat);
+out.grat=path(d3.geoGraticule().extent([[-95,22],[-74,39]]).step([2,2])());
+const P={mlb:[-80.6081,28.0836],ftm:[-80.9451,35.0074],hvr:[-86.8114,33.4054]};
+for(const k in P) out.pts[k]=proj(P[k]).map(v=>+v.toFixed(1));
+fs.writeFileSync('map-data.json',JSON.stringify(out));
+console.log(out.pts, JSON.stringify(out).length);
