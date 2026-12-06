@@ -1,3 +1,5 @@
+A governança carregada na sessão do operador prevalece sobre este arquivo em prévia, assinatura e publicação. Não copie essa governança para cá.
+
 # Guia para agentes de IA (Claude, Grok Build, Cursor, Codex)
 
 **Projeto:** site da Space Coast Services Management, cliente do Marcos (dono da conta iXMiami, estúdio Miami Versum / Miami iX). Fale com ele em português brasileiro. O site é trilíngue: inglês (padrão), espanhol e português.
