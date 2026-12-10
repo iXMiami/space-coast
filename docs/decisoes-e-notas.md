@@ -2,6 +2,9 @@
 
 Histórico dos pedidos do Marcos e do que foi decidido. Adicione no topo, com data.
 
+## 10/12/2026 · Prévia vira a versão oficial
+Marcos pediu para promover "The Invisible Architecture of Hospitality" para a raiz. Os arquivos de `preview/` foram para a raiz (`index.html`, `src/`, `assets/`, `seo/`), a versão "Launch-ready" foi guardada em `v1/` e `preview/` virou um redirecionamento para a raiz. O selo "Preview", o `noindex` e o modo demonstrativo dos formulários continuam até o lançamento no domínio do cliente.
+
 ## 05/12/2026 · Fonte dos títulos do preview
 Marcos aprovou o preview, mas achou a Bodoni Moda "de hotel, não comercial". Títulos trocados para **Archivo** (700, ênfase em 300 em vez de itálico), mantendo Manrope e IBM Plex Mono. Regra: nada de serifadas nos títulos deste cliente.
 

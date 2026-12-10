@@ -1,0 +1,4 @@
+# Production robots.txt (copy to the site root on launch). The current GitHub Pages build carries noindex.
+User-agent: *
+Allow: /
+Sitemap: https://www.spacecoastservicesmgt.com/sitemap.xml
