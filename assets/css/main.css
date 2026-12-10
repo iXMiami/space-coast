@@ -40,7 +40,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dark .chapter-mark b { color: var(--brass-lt); }
 h1, h2, h3 { margin: 0; font-family: var(--f-serif); font-weight: 700; letter-spacing: -.035em; line-height: 1; font-stretch: 100%; }
 h2 { font-size: var(--t-h2); }
-h2 em, h1 em, h3 em, .serif em { font-style: normal; font-weight: 300; }
+/* No italics anywhere on this site (Marcos, 10/12): emphasis is weight or colour, never slant */
+em, i, cite, dfn, var, address { font-style: normal; }
+h2 em, h1 em, h3 em, .serif em, .foot__big em { font-weight: 300; }
 h3 { font-size: var(--t-h3); line-height: 1.05; }
 .lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 36em; }
 .dark .lead { color: var(--on-dark-2); }
