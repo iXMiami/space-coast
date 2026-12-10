@@ -2,6 +2,9 @@
 
 Histórico dos pedidos do Marcos e do que foi decidido. Adicione no topo, com data.
 
+## 10/12/2026 · Ajustes de experiência
+Marcos aprovou as melhorias apontadas na revisão. Abertura do hero mais rápida (título em ~1,1 s e botões em ~2 s, antes 2,5 s e 3,8 s) com uma prévia borrada da foto embutida no CSS enquanto a imagem carrega. A barra fixa do celular some também sobre o formulário de vagas. O menu passa a hambúrguer até 1180px e os links não quebram linha. O e-mail do RH aparece inteiro. Âncoras e a seção III foram conferidas e estavam corretas; o que parecia erro na revisão era a captura no meio da rolagem.
+
 ## 10/12/2026 · Prévia vira a versão oficial
 Marcos pediu para promover "The Invisible Architecture of Hospitality" para a raiz. Os arquivos de `preview/` foram para a raiz (`index.html`, `src/`, `assets/`, `seo/`), a versão "Launch-ready" foi guardada em `v1/` e `preview/` virou um redirecionamento para a raiz. O selo "Preview", o `noindex` e o modo demonstrativo dos formulários continuam até o lançamento no domínio do cliente.
 

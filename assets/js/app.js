@@ -56,7 +56,7 @@
 
   /* ---------------- Hero: after the opening, keep it alive ---------------- */
   const photo = $(".arrival__photo"), light = $(".arrival__light");
-  setTimeout(() => { photo && photo.classList.add("is-live"); light && light.classList.add("is-ambient"); nav.classList.remove("nav--intro"); }, reduce ? 0 : 5400);
+  setTimeout(() => { photo && photo.classList.add("is-live"); light && light.classList.add("is-ambient"); nav.classList.remove("nav--intro"); }, reduce ? 0 : 3500);
 
   /* ---------------- Invisible Reveal: build slats ---------------- */
   const op2 = $("[data-slats]"), N = 6;
@@ -158,6 +158,7 @@
 
   /* ---------------- Loop ---------------- */
   const pano = $("[data-parallax] img"), mbar = $("#mbar"), arrival = $(".arrival");
+  const formZones = ["#request", "#applyForm"].map(s => $(s)).filter(Boolean); // the mobile bar never covers a form
   let ticking = false;
   function frame() {
     ticking = false;
@@ -174,7 +175,7 @@
     let curId = null; for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= vh * .4 && r.bottom > vh * .4) { curId = s.id; break; } }
     navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + curId ? "true" : "false"));
     // mobile bar
-    if (mbar) { const req = $("#request").getBoundingClientRect(); mbar.classList.toggle("show", y > vh * .8 && !(req.top < vh && req.bottom > 0)); }
+    if (mbar) { const overForm = formZones.some(z => { const r = z.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }); mbar.classList.toggle("show", y > vh * .8 && !overForm); }
     // scenes
     scenes.forEach(sc => { const r = sc.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return; const h = handlers[sc.dataset.scene]; if (h) h(prog(sc)); });
     // pano parallax
