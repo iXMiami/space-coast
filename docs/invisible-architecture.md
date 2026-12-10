@@ -1,15 +1,13 @@
-# Space Coast · "The Invisible Architecture of Hospitality" (preview)
+# Space Coast · "The Invisible Architecture of Hospitality"
 
-Revitalização completa do site, desenvolvida em paralelo à versão publicada.
-**A versão publicada na raiz do repositório não foi alterada.** Esta pasta é um preview independente.
+Revitalização completa do site. Nasceu em `preview/` (05/12) e virou a versão da raiz em 10/12/2026. A versão anterior está em `v1/`.
 
-- Preview (após o merge desta pasta no `main`): https://ixmiami.github.io/space-coast/preview/
-- Versão atual (intacta): https://ixmiami.github.io/space-coast/
+- Prévia: https://ixmiami.github.io/space-coast/ (o endereço antigo `/preview/` redireciona para cá)
+- Versão anterior: https://ixmiami.github.io/space-coast/v1/
 
 ## Estrutura
 
 ```
-preview/
   index.html              gerado a partir de src/index.src.html (não edite direto)
   src/index.src.html      HTML-fonte (textos EN, marcação semântica, data-i para traduções)
   assets/css/tokens.css   design tokens (cores, tipografia, espaços, curvas de movimento)
@@ -25,7 +23,7 @@ preview/
   assets/js/sound.js      som ambiente opcional gerado no navegador (desligado por padrão)
   assets/img/mark.svg     símbolo (favicon)
   seo/robots.txt, seo/sitemap.xml   para a raiz do domínio no lançamento
-tools/build_html.py       expande as imagens (srcset AVIF/WebP) -> preview/index.html
+tools/build_html.py       expande as imagens (srcset AVIF/WebP) -> index.html
 tools/genmap.mjs          gera map-data a partir do us-atlas
 ```
 
@@ -33,9 +31,9 @@ Sem framework e sem build pesado: HTML/CSS/JS puro, compatível com o GitHub Pag
 Por que não React/Three.js: o site é uma página única com cenas guiadas por scroll; CSS sticky + um único loop `requestAnimationFrame` entregam o mesmo efeito com ~45 KB de JS, sem tela de carregamento e sem WebGL obrigatório no celular. O Living Hotel é SVG isométrico: nítido em qualquer tela, acessível por teclado e leve.
 
 ### Editar
-1. Edite `preview/src/index.src.html` (e `i18n.js` para ES/PT).
+1. Edite `src/index.src.html` (e `i18n.js` para ES/PT).
 2. Rode `python3 tools/build_html.py`.
-3. Teste: `python3 -m http.server` na raiz do repo e abra `/preview/`.
+3. Teste: `python3 -m http.server` na raiz do repo e abra `/`.
 
 ### Formulários
 `assets/js/config.js` está em `demo: true`. Nesse modo os formulários validam tudo, mostram o que seria enviado e **nunca** exibem "enviado". Para produção: defina um endpoint que aceite POST JSON (Formspree, Netlify Function ou webhook do CRM) e `demo: false`. A mensagem de sucesso só aparece com resposta 2xx.
